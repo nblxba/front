@@ -1,0 +1,153 @@
+.txBar {
+	width: 27%;
+	min-width: 27%;
+	height: 100%;
+	position: relative;
+	overflow: hidden;
+}
+
+.txBarFull {
+	position: absolute;
+	width: 100%;
+	margin: 15px;
+	width: calc(100% - 30px);
+	height: calc(100dvh - var(--header-height) - var(--timeline-height) - 24px); // header + padding для indexator.wrapper (15 снизу и сверху)
+
+	top: 0;
+	left: 0;
+	background: var(--bg-main);
+	z-index: 20;
+}
+
+.topside {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	gap: 5px;
+
+	.addressInfo {
+		width: calc(100% - 40px);
+	}
+
+	.addressText {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		width: 100%;
+		white-space: nowrap;
+	}
+
+	.info {
+		display: flex;
+		align-items: flex-end;
+		gap: 10px;
+		height: 24px;
+
+		p:nth-child(1) {
+			white-space: nowrap;
+		}
+	}
+}
+
+.transactions {
+	margin-top: 24px;
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+.listWrapper {
+	height: calc(100%);
+	overflow-y: scroll;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.list {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.tableHeader {
+	background: var(--main-highlight);
+	border-bottom: 2px solid var(--main-hover);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: 26px 1fr 1fr 1fr;
+	gap: 10px;
+	padding: 10px;
+	align-items: center;
+}
+
+.gridFull {
+	@extend .grid;
+	grid-template-columns: 26px 2fr 1fr 1fr 1fr 1fr 1fr;
+}
+
+.gridItem {
+	display: flex;
+}
+
+.transaction {
+	width: 100%;
+	border-bottom: 1px solid var(--main-hover);
+
+	.dex {
+		width: 26px;
+		height: 26px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		img {
+			object-fit: cover;
+			width: 100%;
+			height: 100%;
+			border-radius: 100px;
+		}
+	}
+
+	.address {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.markers {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.doubled {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.comment {
+		text-overflow: ellipsis;
+		overflow: hidden;
+		white-space: nowrap;
+		max-width: 120px;
+	}
+
+	p {
+		white-space: nowrap;
+	}
+}
+@media screen and (max-width: 1440px) {
+	.txBar {
+		zoom: 0.75;
+	}
+}

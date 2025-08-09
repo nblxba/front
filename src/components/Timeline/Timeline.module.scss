@@ -1,0 +1,119 @@
+.timelineWrapper {
+	height: 120px;
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: 100%;
+	max-width: 100%;
+}
+
+.dateRange {
+	position: absolute;
+	bottom: -5px;
+	right: 15px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+
+	font-size: 12px;
+	color: var(--text-main);
+	padding-right: 15px;
+}
+
+.timeline {
+	position: absolute;
+	background: rgba(64, 151, 233, 0.2);
+	height: 65px;
+	width: 100%;
+	max-width: inherit;
+	border-radius: 5px;
+	display: flex;
+	align-items: center;
+	position: relative;
+	padding-inline: 10px;
+	overflow-x: scroll;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+	// gap: 2px;
+	// overflow: hidden;
+}
+
+.timelineData {
+	z-index: 0;
+	position: absolute;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	height: 55px;
+	padding-bottom: 5px;
+	gap: 8px;
+	
+	// background: red;
+}
+
+.candle {
+	width: 2px;
+	min-width: 2px;
+	
+	.volumeItem {
+		position: relative;
+		z-index: 2;
+		border-radius: 10px;
+		background: var(--main-color-blue);
+	}
+
+	.monthLine {
+		width: 2px;
+		height: 65px;
+		top: -5px;
+		position: absolute;
+		background: var(--timeline-month-separator);
+		opacity: .5;
+	}
+}
+
+.gistogram {
+	height: 50px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+}
+
+.line {
+	width: 5px;
+	height: 40px;
+	background: rgb(13, 13, 95);
+}
+
+.controlButton {
+	width: 1;
+	height: 55px;
+	cursor: col-resize;
+	position: absolute;
+	z-index: 1;
+	box-shadow: 0 0 10px 5px rgba(41, 41, 41, 0.5);
+
+	&::after {
+		content: '';
+		border-radius: 2px;
+		position: absolute;
+		top: 0;
+		left: -5px;
+		width: 9px;
+		height: 100%;
+		background: var(--text-main);
+	}
+}
+
+.startButton {
+	@extend .controlButton;
+	left: 0;
+}
+
+.endButton {
+	@extend .controlButton;
+	right: 0;
+}

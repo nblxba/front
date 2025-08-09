@@ -1,0 +1,144 @@
+* {
+	margin: 0;
+	padding: 0;
+	border: none;
+	box-sizing: border-box;
+	background: none;
+	background-color: transparent;
+	text-decoration: none;
+	list-style: none;
+	outline: none;
+	font-family: 'Inter', sans-serif;
+
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+[data-theme='dark'] {
+	--text-main: rgba(230, 230, 230, 1);
+	--text-dim: rgba(65, 74, 96, 1);
+	--text-lighter: rgba(93, 100, 117, 1);
+
+	--bg-main: rgba(5, 8, 14, 1);
+	--main-color: rgba(5, 8, 14, 1);
+	--main-color-blue: rgba(13, 153, 255, 1);
+	--main-highlight-sidebar-menu-item: rgba(11, 15, 25, 1);
+
+	--header-height: 80px;
+	--timeline-height: 120px;
+
+	--green: rgba(59, 212, 100, 1);
+	--red: rgba(244, 89, 91, 1);
+
+	--timeline-month-separator: rgb(33, 59, 94);
+
+	--main-highlight: rgba(11, 15, 25, 1);
+	--main-hover: rgba(18, 27, 46, 1);
+	--btn-hover: rgba(55, 93, 172, 1);
+	--btn-hover: rgba(25, 36, 59, 1);
+
+	//dev
+	--marker-border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='light'] {
+	--main-highlight: rgb(156, 156, 156);
+}
+
+body {
+	width: 100vw;
+	background: var(--bg-main);
+	height: 100dvh;
+	overflow: hidden;
+}
+
+.app {
+	display: flex;
+	width: 100vw;
+	height: 100dvh;
+	gap: 0;
+}
+
+.wrapper {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.copy {
+	width: 18px;
+	height: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+
+	svg {
+		width: 18px;
+		height: 18px;
+	}
+}
+
+.page-content {
+	height: calc(100% - var(--header-height));
+	width: 100%;
+	padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bold-20 {
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--text-main);
+}
+.bold-16 {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--text-main);
+}
+
+.bold-14 {
+	@extend .bold-16;
+	font-size: 14px;
+}
+
+.bold-dim-12 {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--text-dim);
+}
+
+.regular-14 {
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--text-main);
+}
+
+.regular-16 {
+	font-size: 16px;
+	font-weight: 400;
+	color: var(--text-main);
+}
+
+.regular-dim-16 {
+	font-size: 16px;
+	font-weight: 400;
+	color: var(--text-dim);
+}
+
+.regular-dim-14 {
+	font-size: 14px;
+	color: var(--text-dim);
+	font-weight: 400;
+}
+
+.regular-dim-12 {
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--text-dim);
+}
+
+.semi-bold-dim-13 {
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--text-dim);
+}

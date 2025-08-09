@@ -1,0 +1,100 @@
+.wrapper {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	height: 100%;
+}
+
+.block {
+	background: var(--main-highlight);
+	padding: 10px 15px;
+	border-radius: 10px;
+}
+
+.jettonInfo {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.original {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+
+	&Text {
+		color: var(--green);
+		font-weight: 600;
+		font-size: 20px;
+		white-space: nowrap;
+	}
+}
+
+.standarts {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.standart {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.dedust {
+	margin-top: 10px;
+
+	&Title {
+		text-decoration: underline;
+		color: var(--text-main);
+		font-size: 16px;
+		font-weight: 400;
+	}
+
+	&InfoList {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		padding-left: 10px;
+		margin-top: 10px;
+	}
+
+	&Item {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+}
+
+.community {
+	margin-top: 10px;
+
+	&Title {
+		font-size: 16px;
+		font-weight: 700;
+		color: var(--text-main);
+	}
+
+	&Rates {
+		margin-top: 7px;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		color: var(--text-lighter);
+
+		span {
+			font-size: 14px;
+			font-weight: 400;
+			&:nth-child(1) {
+				color: var(--green);
+			}
+
+			&:nth-child(2) {
+				color: var(--red);
+			}
+		}
+	}
+}

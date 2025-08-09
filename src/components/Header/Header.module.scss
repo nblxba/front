@@ -1,0 +1,353 @@
+.header {
+	height: var(--header-height);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 50px;
+	position: relative;
+	z-index: 10;
+}
+
+.leftside {
+	display: flex;
+	align-items: center;
+	position: relative;
+	gap: 22px;
+	width: 100%;
+}
+
+.rightside {
+	@extend .leftside;
+	height: 48px;
+	align-items: flex-start;
+	gap: 25px;
+	width: fit-content;
+}
+
+.search {
+	border: 2px solid var(--main-hover);
+	border-radius: 12px;
+	background: var(--main-highlight);
+	height: 52px;
+	width: 426px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 9px;
+	user-select: none;
+	gap: 5px;
+
+	&Btn {
+		width: 36px;
+		height: 36px;
+		background: var(--main-hover);
+		aspect-ratio: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 6px;
+		cursor: pointer;
+	}
+
+	&Input {
+		width: 100%;
+		height: 36px;
+		color: var(--text-dim);
+		font-size: 18px;
+		font-weight: 400;
+		padding-inline: 10px;
+
+		&::placeholder {
+			font-size: 16px;
+			font-weight: 400;
+			color: var(--text-dim);
+		}
+	}
+}
+
+.asset {
+	background: var(--main-highlight);
+	border-radius: 12px;
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	height: 52px;
+	position: relative;
+	padding: 8px;
+	cursor: pointer;
+	user-select: none;
+
+	&Wrapper {
+		position: relative;
+		width: 180px;
+	}
+
+	&:hover {
+		background: var(--main-hover);
+	}
+
+	.assetName {
+		color: var(--text-main);
+		text-transform: uppercase;
+		font-weight: 600;
+		font-size: 16px;
+		line-height: 135%;
+	}
+
+	.assetImage {
+		width: 36px;
+		height: 36px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+
+		img {
+			object-fit: cover;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	&List {
+		position: absolute;
+		background: var(--main-highlight);
+		border-radius: 12px;
+		padding: 6px;
+		width: inherit;
+		right: 0;
+		top: 66px;
+		gap: 10px;
+		box-shadow: 0 0 14px 5px rgba(0, 0, 0, 0.1);
+
+		.asset {
+			border-radius: 8px;
+		}
+	}
+}
+
+.chevron {
+	position: absolute;
+	top: 50%;
+	right: 8px;
+	transition: 0.2s ease-in-out;
+}
+
+.langWrapper {
+	position: relative;
+	width: 80px;
+	border-radius: 6px;
+	height: 100%;
+	transition: 0.2s ease-in-out;
+	border: 2px solid transparent;
+
+	&Opened {
+		@extend .langWrapper;
+		background: var(--main-highlight);
+		border: 2px solid var(--main-hover);
+	}
+}
+
+.lang {
+	cursor: pointer;
+	background: transparent;
+	padding: 10px 12px;
+	gap: 7px;
+	width: 100%;
+	height: 48px;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	position: relative;
+
+	.chevron {
+		right: 12px;
+	}
+
+	.langName {
+		color: var(--text-main);
+		font-weight: 600;
+		user-select: none;
+		@extend .assetName;
+		font-size: 18px;
+	}
+}
+
+.langsList {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	gap: 5px;
+	padding: 5px;
+	padding-top: 0;
+	.lang {
+		height: 38px;
+		width: 60px;
+	}
+	.lang:hover {
+		background: var(--main-hover);
+	}
+}
+
+.walletWrapper {
+	border-radius: 10px;
+	width: 176px;
+	position: relative;
+
+	.connect {
+		cursor: pointer;
+		user-select: none;
+		border-radius: 12px;
+		color: var(--text-main);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--main-color-blue);
+		height: 100%;
+		font-size: 16px;
+	}
+
+	.connected {
+		display: flex;
+		align-items: center;
+		background: var(--main-highlight);
+		border-radius: 12px;
+		padding: 8px;
+		cursor: pointer;
+		gap: 4px;
+		position: relative;
+
+		&:hover {
+			background: var(--main-hover);
+		}
+	}
+
+	.accountImage {
+		width: 32px;
+		height: 32px;
+		border-radius: 100px;
+		overflow: hidden;
+		background: linear-gradient(to top right, var(--main-highlight), var(--main-color-blue) 320%);
+		border: 1px solid var(--main-hover);
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.accountChevron {
+		position: absolute;
+		top: 50%;
+		right: 10px;
+		transform: translateY(-50%);
+		transition: 0.2s ease-in-out;
+
+		&Opened {
+			@extend .accountChevron;
+			transform: translateY(-50%) rotate(90deg);
+		}
+	}
+
+	.accountName {
+		color: var(--text-main);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.accountMenu {
+		background: var(--main-highlight);
+		margin-top: 10px;
+		border-radius: 10px;
+		padding: 15px 10px;
+
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.accountItem {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		cursor: pointer;
+
+		color: var(--text-main);
+		transition: 0.2s ease-in-out;
+		user-select: none;
+
+		&:hover {
+			.hoverer {
+				width: 12px;
+				box-shadow: 0 0 5px 0.5px var(--main-color-blue);
+			}
+		}
+	}
+
+	.hoverer {
+		width: 0px;
+		height: 8px;
+		background: var(--main-color-blue);
+		border-radius: 10px;
+		transition: 0.2s ease-in-out;
+	}
+
+	.accountDisconnect {
+		@extend .accountItem;
+
+		svg {
+			transition: 0.2s ease-in-out;
+		}
+
+		&:hover {
+			color: red;
+			svg {
+				path {
+					fill: red;
+				}
+			}
+		}
+	}
+}
+
+.notifications {
+	position: relative;
+	aspect-ratio: 1;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	&Button {
+		height: 100%;
+		aspect-ratio: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 10px;
+		transition: 0.2s ease-in-out;
+		cursor: pointer;
+
+		&:hover {
+			background: var(--main-hover);
+		}
+	}
+
+	&Wrapper {
+		background: var(--main-highlight);
+		width: 290px;
+		position: absolute;
+		border-radius: 10px;
+		top: 58px;
+		text-align: center;
+		color: var(--text-main);
+		padding: 10px;
+	}
+}
+
+@media screen and (max-width: 1440px) {
+	.header {
+		zoom: .8
+	}
+}

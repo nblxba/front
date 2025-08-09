@@ -1,0 +1,218 @@
+.wrapper {
+	$size: 27%;
+	min-width: $size;
+	width: $size;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+@media screen and (max-width: 1440px) {
+	.wrapper {
+		zoom: 0.8;
+	}
+}
+
+.topside {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.block {
+	background: var(--main-highlight);
+	padding: 15px;
+	border-radius: 8px;
+}
+
+.info {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	width: 100%;
+}
+
+.coinImage {
+	width: 60px;
+	height: 60px;
+	border-radius: 100px;
+	min-width: 60px;
+	min-height: 60px;
+	img {
+		object-fit: cover;
+		width: 100%;
+		height: 100%;
+	}
+}
+
+.coinName {
+	font-size: 20px;
+	color: var(--text-main);
+	font-weight: 700;
+}
+
+.coinInfoContent {
+	width: 100%;
+}
+
+.coinDescription {
+	font-size: 17px;
+	font-weight: 400;
+	color: var(--text-main);
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+	width: calc(100% - 60px - 30px);
+}
+
+.address {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+
+	&Text {
+		color: var(--text-lighter);
+		font-size: 16px;
+		font-weight: 400;
+		width: 70%;
+		word-wrap: break-word;
+		hyphens: auto;
+		white-space: wrap;
+	}
+}
+
+.supply {
+	font-size: 16px;
+	color: var(--text-main);
+	font-weight: 7 00;
+	span {
+		font-weight: 400;
+	}
+}
+
+.created {
+	color: var(--text-main);
+	font-size: 16px;
+	font-weight: 700;
+	margin-top: 10px;
+
+	span {
+		color: var(--text-dim);
+		font-weight: 400;
+	}
+}
+
+.history {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	overflow-y: scroll;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	.lore {
+		position: sticky;
+
+		top: 0;
+		background: var(--main-highlight);
+		border-bottom: 2px solid var(--main-hover);
+		justify-content: space-between;
+		.lastChild {
+			justify-content: flex-end;
+		}
+	}
+
+	&Item {
+		padding: 10px;
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		align-items: center;
+		gap: 2px;
+	}
+
+	.columnTitle {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+
+		&Text {
+			color: var(--text-main);
+			font-weight: 700;
+			font-size: 14px;
+		}
+	}
+}
+
+.t1 {
+	min-width: 10px;
+	max-width: 50px;
+	width: 100%;
+}
+
+.t2 {
+	min-width: 10px;
+	max-width: 50px;
+	width: 100%;
+}
+
+.t3 {
+	min-width: 10px;
+	max-width: 50px;
+	width: 100%;
+}
+
+.t4 {
+	width: 100%;
+	min-width: 10px;
+	max-width: 50px;
+}
+
+.t5 {
+	width: 100%;
+	min-width: 10px;
+	max-width: 50px;
+}
+
+.t6 {
+	width: 100%;
+	min-width: 10px;
+	max-width: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.acc {
+	width: 100%;
+	min-width: 10px;
+	max-width: 50px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 14px;
+	font-weight: 400;
+	text-align: left;
+	direction: rtl;
+	display: block;
+	color: var(--text-main);
+}
+
+.type {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+}
+
+.whiteText {
+	font-weight: 400;
+	font-size: 14px;
+	color: var(--text-main);
+}
+
+.date {
+	white-space: nowrap;
+}

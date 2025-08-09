@@ -1,0 +1,86 @@
+.wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	background: var(--bg-main);
+}
+
+.block {
+	position: relative;
+	background: var(--main-highlight);
+	padding: 15px 10px;
+	border-radius: 10px;
+	width: 100%;
+
+	.fullscreenBtn {
+		position: absolute;
+		top: 15px;
+		right: 15px;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+}
+
+.pieChart {
+	position: relative;
+	width: 200px;
+	aspect-ratio: 1;
+	margin: 0 auto;
+}
+
+.holdersList {
+	height: 100%;
+	overflow-y: scroll;
+	container-type: inline-size;
+	container-name: list;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	.header {
+		background: var(--main-highlight);
+		border-bottom: 2px solid var(--main-hover);
+		position: sticky;
+		top: 0;
+	}
+
+	.grid {
+		padding: 10px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 4px;
+	}
+
+	.gridItem {
+		display: flex;
+		align-items: center;
+		width: 100%;
+
+		&:nth-child(3) {
+			justify-content: flex-end;
+		}
+	}
+
+	.t1 {
+		min-width: 100px;
+	}
+}
+
+@container list (max-width: 200px) {
+	.holdersList {
+
+		.gridItem {
+			&:nth-child(2) {
+				justify-content: flex-end;
+			}
+
+			&:nth-child(3) {
+				display: none;
+			}
+		}
+	}
+}

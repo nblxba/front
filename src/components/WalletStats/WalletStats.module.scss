@@ -1,0 +1,154 @@
+.statsWrapper {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	background: var(--bg-main);
+}
+
+.infoCard {
+	background: var(--main-highlight);
+	width: 100%;
+
+	padding: 10px;
+	border-radius: 12px;
+
+	.header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 5px;
+		min-height: fit-content;
+	}
+
+	.totalExchangeValue {
+		font-size: 20px;
+		font-weight: 700;
+		color: var(--text-main);
+	}
+}
+
+.df {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.donut {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 225px;
+	margin: 0 auto;
+}
+
+.list {
+	height: 100%;
+	container-type: inline-size;
+	border-bottom: 1px white;
+}
+
+.listView {
+	min-height: 150px;
+	height: 100%;
+	padding-bottom: 400px;
+	overflow-y: scroll;
+	
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.listHeader {
+	background: var(--main-highlight);
+
+	font-size: 14px;
+	color: var(--text-main);
+	font-weight: 400;
+	display: flex;
+	align-items: center;
+	width: 100%;
+	border-bottom: 2px solid var(--main-hover);
+}
+
+.assetGrid {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	align-items: center;
+	height: 45px;
+	padding: 10px;
+}
+
+.text {
+	color: var(--text-main);
+	font-size: 14px;
+}
+
+.assetName {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 100px;
+
+	.img {
+		width: 25px;
+		aspect-ratio: 1;
+	}
+}
+
+.balance {
+	min-width: 30px;
+	width: 100%;
+	min-width: 100px;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+
+	span {
+		@extend .text;
+		color: var(--text-dim)
+	}
+}
+
+.value {
+	display: flex;
+	justify-content: flex-end;
+	min-width: 50px;
+}
+
+@container (max-width: 600px) {
+	.assetGrid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		justify-content: space-between;
+	}
+	.marketCap,
+	.price,
+	.markers {
+		display: none;
+	}
+}
+
+@container (max-width: 270px) {
+	.assetGrid {
+		height: 25px;
+		padding: 4px;
+	}
+	.assetName {
+		min-width: 64px;
+		.img {
+			width: 13px;
+			height: 13px;
+		}
+	}
+
+	.balance {
+		min-width: 56px;
+	}
+	
+	.text {
+		font-size: 10px;
+	}
+}

@@ -1,0 +1,28 @@
+.tabs {
+	width: 100%;
+	overflow-x: scroll;
+	overflow-y: hidden;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.tab {
+	user-select: none;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text-dim);
+	transition: 0.2s ease-in-out;
+	white-space: nowrap;
+}
+
+.pickedTab {
+	@extend .tab;
+	color: var(--text-main);
+}
